@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSINT Incident Report - February 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20260311d" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="headline">
+        <p class="kicker">OSINT Threat Detection Platform</p>
+        <h1>OSINT Incident Report - February 2026</h1>
+        <p class="lede" id="reportSummary"></p>
+      </div>
+      <div class="topbar-right">
+        <div class="period-chip">
+          <span id="reportMonth">February 2026</span>
+          <small id="reportScope">Executive briefing</small>
+        </div>
+        <div class="actions">
+          <a id="pdfExportBtn" class="action-button" href="./report.pdf" download="osint-incident-report.pdf">Download PDF</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="report-stack">
+      <section class="cover-page print-only">
+        <div class="cover-art" aria-hidden="true"></div>
+        <div class="cover-body">
+          <p class="cover-kicker">OSINT Threat Detection Platform</p>
+          <h2 class="cover-title">OSINT Incident Report</h2>
+          <p class="cover-subtitle" id="coverMonthLabel">February 2026</p>
+          <div class="cover-summary-block">
+            <p class="cover-section-label">Executive Summary</p>
+            <p class="cover-summary" id="coverSummary"></p>
+          </div>
+
+          <section class="cover-metrics">
+            <article class="cover-metric">
+              <p>Total Incidents</p>
+              <strong id="coverTotalIncidents">0</strong>
+            </article>
+            <article class="cover-metric">
+              <p>High Severity</p>
+              <strong id="coverHighIncidents">0</strong>
+            </article>
+            <article class="cover-metric">
+              <p>Open Cases</p>
+              <strong id="coverOpenCases">0</strong>
+            </article>
+          </section>
+        </div>
+        <div class="cover-footer">
+          <div>
+            <p class="cover-footer-label">Prepared for</p>
+            <p class="cover-footer-value">Executive briefing</p>
+          </div>
+          <p class="page-count">Page 1</p>
+        </div>
+      </section>
+
+      <section class="report-page cases-page">
+        <div class="page-header">
+          <div>
+            <h2>OSINT Incident Report - February 2026</h2>
+          </div>
+        </div>
+
+        <section class="assessment-grid">
+          <section class="panel assessment-panel">
+            <div class="panel-head">
+              <h3>Executive Summary</h3>
+            </div>
+            <p class="assessment-text" id="overallSummary"></p>
+          </section>
+        </section>
+
+        <section class="panel incident-log-panel">
+          <div class="incident-grid" id="incidentGrid"></div>
+        </section>
+
+        <p class="page-count">Page 2</p>
+      </section>
+
+      <section class="report-page summary-page">
+        <div class="page-header">
+          <div>
+            <h2>Analytics</h2>
+          </div>
+        </div>
+
+        <section class="analytics-flow">
+          <section class="panel analytics-panel">
+            <div class="panel-head">
+              <h3>Incidents</h3>
+              <span class="subtle">Breakdown by severity</span>
+            </div>
+            <div class="metric-strip metric-strip-3up" id="severityMetrics"></div>
+          </section>
+
+          <section class="panel analytics-panel">
+            <div class="panel-head">
+              <h3>Cases</h3>
+              <span class="subtle">Open, under investigation, and closed</span>
+            </div>
+            <div class="metric-strip metric-strip-3up" id="statusMetrics"></div>
+          </section>
+
+          <section class="panel analytics-panel">
+            <div class="panel-head">
+              <h3>Breakdowns</h3>
+              <span class="subtle">Most frequent tags this month</span>
+            </div>
+            <div class="theme-strip theme-strip-5up" id="tagTiles"></div>
+          </section>
+
+          <section class="panel map-panel summary-map-panel">
+            <div class="panel-head">
+              <h3>Geospatial</h3>
+            </div>
+            <div class="map-frame">
+              <div id="incidentMap" aria-label="Incident map"></div>
+              <div class="map-state" id="mapState">Loading map...</div>
+            </div>
+            <div class="map-toolbar">
+              <div class="map-legend">
+                <span><i class="dot high"></i>High</span>
+                <span><i class="dot medium"></i>Medium</span>
+                <span><i class="dot low"></i>Low</span>
+              </div>
+              <p class="map-help" id="mapHelp"></p>
+            </div>
+          </section>
+
+          <section class="panel trend-panel">
+            <div class="panel-head">
+              <h3>Monthly Incident Trend</h3>
+              <span class="subtle">Last 12 months</span>
+            </div>
+            <canvas id="trendChart" width="1320" height="320" aria-label="Monthly incident totals chart"></canvas>
+          </section>
+        </section>
+
+        <p class="page-count">Page 3</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js?v=20260312b"></script>
+</body>
+</html>

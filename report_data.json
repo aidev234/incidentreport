@@ -1,0 +1,111 @@
+{
+  "month": "February 2026",
+  "scope": "Executive briefing",
+  "summary": "",
+  "overallSummary": "February's reporting reflects a concentrated set of seven incidents, with the highest-risk cases centered on direct threats, weapon references, and protest-linked confrontation involving public officials and civic venues. The most acute reporting was clustered in the Northeast, Mid-Atlantic, and Southern metro areas, while the lower-severity cases remained dominated by grievance-driven harassment and reputational targeting. The remaining case set suggests fewer nuisance incidents and a tighter focus on posts with clearer real-world movement or intimidation indicators.",
+  "focusAreas": [
+    "Prioritize event-based protective review for public appearances involving elected officials and school board targets.",
+    "Maintain elevated monitoring on direct-threat and weapon-reference patterns in Washington, DC, New York, Nashville, and Atlanta.",
+    "Track protest-linked mobilization and address-sharing behavior as leading indicators of escalation."
+  ],
+  "monthlyTotals": [
+    { "month": "Mar", "total": 6 },
+    { "month": "Apr", "total": 7 },
+    { "month": "May", "total": 5 },
+    { "month": "Jun", "total": 8 },
+    { "month": "Jul", "total": 9 },
+    { "month": "Aug", "total": 11 },
+    { "month": "Sep", "total": 8 },
+    { "month": "Oct", "total": 10 },
+    { "month": "Nov", "total": 9 },
+    { "month": "Dec", "total": 7 },
+    { "month": "Jan", "total": 10 },
+    { "month": "Feb", "total": 7 }
+  ],
+  "incidents": [
+    {
+      "id": "incident-aoc",
+      "severity": "high",
+      "title": "Explicit threat toward AOC",
+      "body": "A public post escalated from grievance language to a direct statement of intent to confront Rep. Alexandria Ocasio-Cortez during an announced district event. Cross-platform replies amplified the threat and referenced travel plans.",
+      "sourcePost": "\"She needs to be dealt with in person at the Queens event this weekend. I already know where to go.\"",
+      "sourceUrl": "https://social.example/post/queens-threat-20481",
+      "location": "Queens, NY",
+      "status": "under investigation",
+      "tags": ["Violent Ideation", "Direct Threat", "Politically-Motivated", "Personal Grievance"],
+      "coords": [-73.7949, 40.7282]
+    },
+    {
+      "id": "incident-courthouse",
+      "severity": "high",
+      "title": "Bomb threat language tied to federal courthouse rally",
+      "body": "An account promoting an anti-government rally posted language implying an explosive device would be used to force evacuation at a federal courthouse. The source account showed rapid reposting by affiliated users.",
+      "sourcePost": "\"If they do not listen at the courthouse, something loud will make them clear out fast.\"",
+      "sourceUrl": "https://social.example/post/courthouse-rally-11802",
+      "location": "Washington, DC",
+      "status": "open",
+      "tags": ["Direct Threat", "Protest", "Politically-Motivated", "Infrastructure Threat"],
+      "coords": [-77.0369, 38.9072]
+    },
+    {
+      "id": "incident-school-board",
+      "severity": "high",
+      "title": "Weapon display paired with school board official mention",
+      "body": "An image post showed a rifle case and referenced a named school board official ahead of a contentious public meeting. The account history contained anti-government rhetoric and prior celebration of violent confrontations.",
+      "sourcePost": "\"Maybe they will finally hear us when I bring the proper attention to the meeting.\"",
+      "sourceUrl": "https://chatter.example/thread/school-board-7719",
+      "location": "Nashville, TN",
+      "status": "under investigation",
+      "tags": ["Violent Ideation", "Direct Threat", "Weapons Reference", "Personal Grievance"],
+      "coords": [-86.7816, 36.1627]
+    },
+    {
+      "id": "incident-volunteer",
+      "severity": "medium",
+      "title": "Doxxing chatter targeting election volunteer network",
+      "body": "A cluster of posts shared partial names, scheduling details, and workplace hints tied to a local election volunteer group. No explicit violence was stated, but several replies encouraged in-person harassment.",
+      "sourcePost": "\"We know where these volunteers clock in. Time to make them uncomfortable enough to quit.\"",
+      "sourceUrl": "https://forum.example/topic/volunteer-dox-912",
+      "location": "Phoenix, AZ",
+      "status": "under investigation",
+      "tags": ["Reputational Risk", "Harassment", "Politically-Motivated", "Doxxing"],
+      "coords": [-112.074, 33.4484]
+    },
+    {
+      "id": "incident-city-hall",
+      "severity": "medium",
+      "title": "Protest mobilization with implied confrontation at city hall",
+      "body": "Organizers circulated imagery, meeting points, and intent to surround a council member's office over a policy vote. The language remained ambiguous but repeatedly encouraged forcing an in-person interaction.",
+      "sourcePost": "\"Meet at the south steps, move as one, and do not let the council hide behind security.\"",
+      "sourceUrl": "https://social.example/post/city-hall-mobilize-1882",
+      "location": "Los Angeles, CA",
+      "status": "open",
+      "tags": ["Protest", "Escalation Risk", "Politically-Motivated"],
+      "coords": [-118.2437, 34.0522]
+    },
+    {
+      "id": "incident-mayor",
+      "severity": "low",
+      "title": "Persistent grievance posts toward local mayor",
+      "body": "A single-source account continued posting hostile but non-specific grievances toward a municipal mayor after a zoning dispute. Monitoring remained active because the language was personal and repetitive, but the incident was closed after no corroborating signals emerged.",
+      "sourcePost": "\"He ruined this neighborhood and I am not letting it go. Everyone should know what he did.\"",
+      "sourceUrl": "https://social.example/post/mayor-grievance-1505",
+      "location": "Columbus, OH",
+      "status": "closed",
+      "tags": ["Personal Grievance", "Reputational Risk"],
+      "coords": [-82.9988, 39.9612]
+    },
+    {
+      "id": "incident-clerk",
+      "severity": "low",
+      "title": "Sarcastic threat meme about county clerk",
+      "body": "A meme account posted stylized threat language about a county clerk after a licensing dispute. Context suggested posturing rather than operational intent, and no additional corroborating chatter was found.",
+      "sourcePost": "\"Guess the clerk should start checking over their shoulder now.\"",
+      "sourceUrl": "https://meme.example/post/clerk-9981",
+      "location": "Boise, ID",
+      "status": "closed",
+      "tags": ["Reputational Risk", "Personal Grievance"],
+      "coords": [-116.2023, 43.615]
+    }
+  ]
+}
