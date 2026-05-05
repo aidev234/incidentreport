@@ -3,154 +3,184 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OSINT Incident Report - February 2026</title>
+  <title>OSINT Incident Intelligence Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20260311d" />
+  <link rel="stylesheet" href="./styles.css?v=20260414a" />
 </head>
 <body>
-  <div class="app-shell">
+  <div class="filters-backdrop" id="filtersBackdrop" hidden></div>
+  <div class="shell">
     <header class="topbar">
-      <div class="headline">
-        <p class="kicker">OSINT Threat Detection Platform</p>
-        <h1>OSINT Incident Report - February 2026</h1>
-        <p class="lede" id="reportSummary"></p>
+      <div class="brand-block">
+        <h1>Incident Dashboard</h1>
+        <p class="lede" id="dashboardSummary"></p>
       </div>
-      <div class="topbar-right">
-        <div class="period-chip">
-          <span id="reportMonth">February 2026</span>
-          <small id="reportScope">Executive briefing</small>
+      <div class="topbar-actions">
+        <div class="topbar-controls">
+          <div class="range-selector" id="dateRangeSelector" aria-label="Relative date range selector">
+            <button type="button" class="range-chip is-active" data-range="month">Overview</button>
+            <button type="button" class="range-chip" data-range="week">Past week</button>
+            <button type="button" class="range-chip" data-range="quarter">Past quarter</button>
+            <button type="button" class="range-chip" data-range="year">Past year</button>
+            <button type="button" class="range-chip" data-range="all">All time</button>
+          </div>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <div class="filters-menu-wrap">
+            <button
+              type="button"
+              class="ghost-button filters-toggle"
+              id="filtersToggleBtn"
+              aria-expanded="false"
+              aria-controls="filtersMenu"
+            >
+              <span class="button-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4 6h16M7 12h10M10 18h4" />
+                </svg>
+              </span>
+              Filters
+            </button>
+            <aside class="panel filters-menu" id="filtersMenu" hidden aria-modal="true" role="dialog">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Filters</p>
+                  <h3>Refine incident scope</h3>
+                </div>
+                <button type="button" class="ghost-button" id="resetFiltersBtn">Reset</button>
+              </div>
+
+              <div class="filter-stack">
+                <label class="field">
+                  <span class="field-label">Search</span>
+                  <input id="searchInput" type="search" placeholder="Search title, location, tags, source" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Severity</span>
+                  <select id="severityFilter">
+                    <option value="all">All severities</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Status</span>
+                  <select id="statusFilter">
+                    <option value="all">All statuses</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Region</span>
+                  <select id="regionFilter">
+                    <option value="all">All regions</option>
+                  </select>
+                </label>
+
+                <label class="field field-compact field-tag">
+                  <span class="field-label">Tag</span>
+                  <select id="tagFilter">
+                    <option value="all">All tags</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="filter-meta">
+                <p id="filterResultLabel">0 incidents visible</p>
+                <p id="dateRangeDescription"></p>
+              </div>
+            </aside>
+          </div>
+          <span class="topbar-divider" aria-hidden="true"></span>
         </div>
-        <div class="actions">
-          <a id="pdfExportBtn" class="action-button" href="./report.pdf" download="osint-incident-report.pdf">Download PDF</a>
-        </div>
+        <a id="pdfExportBtn" class="action-button action-button-glow" href="./report.pdf" download="osint-incident-report.pdf">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M12 3v11M7.5 10.5 12 15l4.5-4.5M5 19h14" />
+            </svg>
+          </span>
+          Download PDF
+        </a>
       </div>
     </header>
 
-    <main class="report-stack">
-      <section class="cover-page print-only">
-        <div class="cover-art" aria-hidden="true"></div>
-        <div class="cover-body">
-          <p class="cover-kicker">OSINT Threat Detection Platform</p>
-          <h2 class="cover-title">OSINT Incident Report</h2>
-          <p class="cover-subtitle" id="coverMonthLabel">February 2026</p>
-          <div class="cover-summary-block">
-            <p class="cover-section-label">Executive Summary</p>
-            <p class="cover-summary" id="coverSummary"></p>
-          </div>
+    <main class="dashboard-grid">
+      <section class="panel compare-panel">
+        <div class="compare-grid" id="comparisonGrid"></div>
+      </section>
 
-          <section class="cover-metrics">
-            <article class="cover-metric">
-              <p>Total Incidents</p>
-              <strong id="coverTotalIncidents">0</strong>
-            </article>
-            <article class="cover-metric">
-              <p>High Severity</p>
-              <strong id="coverHighIncidents">0</strong>
-            </article>
-            <article class="cover-metric">
-              <p>Open Cases</p>
-              <strong id="coverOpenCases">0</strong>
-            </article>
-          </section>
-        </div>
-        <div class="cover-footer">
+      <section class="panel chart-panel trend-panel">
+        <div class="panel-head">
           <div>
-            <p class="cover-footer-label">Prepared for</p>
-            <p class="cover-footer-value">Executive briefing</p>
+            <p class="eyebrow">Trends</p>
+            <h3>Incident volume trends</h3>
           </div>
-          <p class="page-count">Page 1</p>
+        </div>
+        <div class="chart-stack">
+          <section class="chart-block">
+            <div class="chart-block-head">
+              <h4>Daily incident volume</h4>
+            </div>
+            <canvas id="dailyTrendChart" width="1200" height="260" aria-label="Daily incident trend chart"></canvas>
+          </section>
+          <section class="chart-block">
+            <div class="chart-block-head">
+              <h4>12-month incident trend</h4>
+            </div>
+            <canvas id="yearlyTrendChart" width="1200" height="260" aria-label="Yearly monthly incident trend chart"></canvas>
+          </section>
         </div>
       </section>
 
-      <section class="report-page cases-page">
-        <div class="page-header">
+      <section class="panel chart-panel tag-panel">
+        <div class="panel-head">
           <div>
-            <h2>OSINT Incident Report - February 2026</h2>
+            <p class="eyebrow">Tags</p>
+            <h3>Tag overview</h3>
           </div>
+          <span class="subtle">Most common indicators in the current view</span>
         </div>
-
-        <section class="assessment-grid">
-          <section class="panel assessment-panel">
-            <div class="panel-head">
-              <h3>Executive Summary</h3>
-            </div>
-            <p class="assessment-text" id="overallSummary"></p>
-          </section>
-        </section>
-
-        <section class="panel incident-log-panel">
-          <div class="incident-grid" id="incidentGrid"></div>
-        </section>
-
-        <p class="page-count">Page 2</p>
+        <div class="tag-cloud" id="tagCloud"></div>
       </section>
 
-      <section class="report-page summary-page">
-        <div class="page-header">
+      <section class="panel map-panel">
+        <div class="panel-head">
           <div>
-            <h2>Analytics</h2>
+            <p class="eyebrow">Map</p>
+            <h3>Incident map</h3>
           </div>
+          <span class="subtle" id="mapWindowLabel"></span>
         </div>
+        <div class="map-frame">
+          <div id="incidentMap" aria-label="Incident map"></div>
+          <div class="map-state" id="mapState">Loading map...</div>
+        </div>
+        <div class="map-footer">
+          <div class="map-legend">
+            <span><i class="dot high"></i>High</span>
+            <span><i class="dot medium"></i>Medium</span>
+            <span><i class="dot low"></i>Low</span>
+          </div>
+          <p class="map-help" id="mapHelp"></p>
+        </div>
+      </section>
 
-        <section class="analytics-flow">
-          <section class="panel analytics-panel">
-            <div class="panel-head">
-              <h3>Incidents</h3>
-              <span class="subtle">Breakdown by severity</span>
-            </div>
-            <div class="metric-strip metric-strip-3up" id="severityMetrics"></div>
-          </section>
-
-          <section class="panel analytics-panel">
-            <div class="panel-head">
-              <h3>Cases</h3>
-              <span class="subtle">Open, under investigation, and closed</span>
-            </div>
-            <div class="metric-strip metric-strip-3up" id="statusMetrics"></div>
-          </section>
-
-          <section class="panel analytics-panel">
-            <div class="panel-head">
-              <h3>Breakdowns</h3>
-              <span class="subtle">Most frequent tags this month</span>
-            </div>
-            <div class="theme-strip theme-strip-5up" id="tagTiles"></div>
-          </section>
-
-          <section class="panel map-panel summary-map-panel">
-            <div class="panel-head">
-              <h3>Geospatial</h3>
-            </div>
-            <div class="map-frame">
-              <div id="incidentMap" aria-label="Incident map"></div>
-              <div class="map-state" id="mapState">Loading map...</div>
-            </div>
-            <div class="map-toolbar">
-              <div class="map-legend">
-                <span><i class="dot high"></i>High</span>
-                <span><i class="dot medium"></i>Medium</span>
-                <span><i class="dot low"></i>Low</span>
-              </div>
-              <p class="map-help" id="mapHelp"></p>
-            </div>
-          </section>
-
-          <section class="panel trend-panel">
-            <div class="panel-head">
-              <h3>Monthly Incident Trend</h3>
-              <span class="subtle">Last 12 months</span>
-            </div>
-            <canvas id="trendChart" width="1320" height="320" aria-label="Monthly incident totals chart"></canvas>
-          </section>
-        </section>
-
-        <p class="page-count">Page 3</p>
+      <section class="panel table-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Incidents</p>
+            <h3>Incident feed</h3>
+          </div>
+          <span class="subtle" id="tableCountLabel">0 records</span>
+        </div>
+        <div class="severity-summary" id="severitySummary"></div>
+        <div class="active-filter-bar" id="activeFilterBar"></div>
+        <div class="incident-grid" id="incidentGrid"></div>
       </section>
     </main>
   </div>
 
-  <script src="./app.js?v=20260312b"></script>
+  <script src="./app.js?v=20260414a"></script>
 </body>
 </html>
