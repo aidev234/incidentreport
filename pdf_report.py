@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 
@@ -43,6 +44,35 @@ def pdf_escape(text: str) -> str:
 
 def load_report_data() -> dict:
     return json.loads(REPORT_DATA_PATH.read_text())
+
+
+def reporting_month(report: dict) -> str:
+    incidents = report.get("incidents", [])
+    if not incidents:
+        return "Current reporting period"
+
+    latest = max(datetime.fromisoformat(item["date"]) for item in incidents)
+    return latest.strftime("%B %Y")
+
+
+def monthly_totals(report: dict) -> list[dict]:
+    incidents = report.get("incidents", [])
+    counts: Counter = Counter()
+    for incident in incidents:
+        month_key = incident["date"][:7]
+        counts[month_key] += 1
+
+    if not counts:
+        return [{"month": "N/A", "total": 0}]
+
+    ordered = sorted(counts.items())
+    return [
+        {
+            "month": datetime.strptime(month_key, "%Y-%m").strftime("%b"),
+            "total": total,
+        }
+        for month_key, total in ordered
+    ]
 
 
 def wrap_text(text: str, font_size: float, max_width: float) -> list[str]:
@@ -328,7 +358,7 @@ def draw_cover_page(canvas: Canvas, report: dict, page_number: int) -> None:
 
     canvas.text(MARGIN, 58, "OSINT THREAT DETECTION PLATFORM", font="F2", size=11, color=(0.75, 0.84, 0.93))
     canvas.text(MARGIN, 108, "OSINT Incident Report", font="F2", size=34, color=(1.0, 1.0, 1.0))
-    canvas.text(MARGIN, 142, report["month"], font="F1", size=16, color=(0.86, 0.92, 0.98))
+    canvas.text(MARGIN, 142, reporting_month(report), font="F1", size=16, color=(0.86, 0.92, 0.98))
     canvas.text(MARGIN, 182, "Executive Summary", font="F2", size=10.5, color=(0.75, 0.84, 0.93))
     canvas.rect(MARGIN, 198, 450, 170, fill=COLORS["navy_soft"], stroke=(0.20, 0.33, 0.48))
     canvas.text_block(
@@ -463,7 +493,7 @@ def paginate_incidents(report: dict) -> list[list[dict]]:
 
 
 def draw_case_log_page(canvas: Canvas, incidents: list[dict], report: dict, page_number: int, section_index: int) -> None:
-    draw_header_band(canvas, "Incident Log", f"{report['month']} incident detail")
+    draw_header_band(canvas, "Incident Log", f"{reporting_month(report)} incident detail")
     canvas.text(MARGIN, 92, f"Section {section_index}", font="F2", size=9, color=COLORS["muted"])
     canvas.text(PAGE_WIDTH - 190, 92, f"{len(incidents)} incidents on this page", font="F2", size=9, color=COLORS["muted"])
 
@@ -484,7 +514,7 @@ def draw_stat_box(canvas: Canvas, x: float, y: float, width: float, label: str, 
 
 
 def draw_bar_chart(canvas: Canvas, report: dict, x: float, y: float, width: float, height: float) -> None:
-    monthly = report["monthlyTotals"]
+    monthly = monthly_totals(report)
     max_total = max(item["total"] for item in monthly)
     canvas.rect(x, y, width, height, fill=(1, 1, 1), stroke=COLORS["line"])
     chart_x = x + 18
@@ -507,7 +537,7 @@ def draw_bar_chart(canvas: Canvas, report: dict, x: float, y: float, width: floa
 
 
 def draw_analytics_page(canvas: Canvas, report: dict, page_number: int) -> None:
-    draw_header_band(canvas, "Analytics", f"{report['month']} summary")
+    draw_header_band(canvas, "Analytics", f"{reporting_month(report)} summary")
     sev = severity_counts(report)
     stat = status_counts(report)
     tags = tag_counts(report).most_common(6)
